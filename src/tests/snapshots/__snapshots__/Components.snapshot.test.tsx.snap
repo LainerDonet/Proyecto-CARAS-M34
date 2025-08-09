@@ -1,0 +1,253 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Snapshots de Componentes App completa debe coincidir con el snapshot 1`] = `
+<header
+  class="sc-bRKDuR jEhphW"
+>
+  <img
+    alt="logo"
+    src="logo-mock.png"
+  />
+  <div>
+    <h1>
+      Suscríbete a nuestro Newsletter
+    </h1>
+    <h2>
+      Recibe las últimas noticias y actualizaciones directamente en tu bandeja de entrada
+    </h2>
+  </div>
+</header>
+`;
+
+exports[`Snapshots de Componentes FeaturedSection debe coincidir con el snapshot 1`] = `
+<section
+  class="sc-dTvVRJ fJDLLc"
+>
+  <h2>
+    Beneficios de Suscribirse
+  </h2>
+  <div
+    class="benefits"
+  >
+    <div
+      class="benefit"
+    >
+      <img
+        alt="Benefit 1"
+        src="benefit1-mock.png"
+      />
+      <p>
+        Recibe noticias exclusivas y actualizaciones antes que nadie.
+      </p>
+    </div>
+    <div
+      class="benefit"
+    >
+      <img
+        alt="Benefit 2"
+        src="benefit2-mock.png"
+      />
+      <p>
+        Accede a contenido premium y ofertas especiales.
+      </p>
+    </div>
+    <div
+      class="benefit"
+    >
+      <img
+        alt="Benefit 3"
+        src="benefit3-mock.png"
+      />
+      <p>
+        Participa en sorteos y concursos exclusivos para suscriptores.
+      </p>
+    </div>
+  </div>
+</section>
+`;
+
+exports[`Snapshots de Componentes Footer debe coincidir con el snapshot 1`] = `
+<footer
+  class="sc-hjsuWn gyLLeZ"
+>
+  <div
+    class="footer-content"
+  >
+    <div
+      class="social-media"
+    >
+      <a
+        href="https://facebook.com"
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        Facebook
+      </a>
+      <a
+        href="https://twitter.com"
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        Twitter
+      </a>
+      <a
+        href="https://instagram.com"
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        Instagram
+      </a>
+    </div>
+    <div
+      class="contact-info"
+    >
+      <p>
+        Contacto: info@caras.com
+      </p>
+      <p>
+        Teléfono: +123 456 7890
+      </p>
+    </div>
+    <div
+      class="footer-links"
+    >
+      <a
+        href="#"
+      >
+        Política de Privacidad
+      </a>
+      <a
+        href="#"
+      >
+        Términos y Condiciones
+      </a>
+    </div>
+  </div>
+</footer>
+`;
+
+exports[`Snapshots de Componentes Header debe coincidir con el snapshot 1`] = `
+<header
+  class="sc-bRKDuR jEhphW"
+>
+  <img
+    alt="logo"
+    src="logo-mock.png"
+  />
+  <div>
+    <h1>
+      Suscríbete a nuestro Newsletter
+    </h1>
+    <h2>
+      Recibe las últimas noticias y actualizaciones directamente en tu bandeja de entrada
+    </h2>
+  </div>
+</header>
+`;
+
+exports[`Snapshots de Componentes SubscriptionForm debe coincidir con el snapshot 1`] = `
+<form
+  class="sc-hvigdm igHrUc"
+>
+  <h1>
+    Suscríbete a nuestro Newsletter
+  </h1>
+  <h2>
+    Recibe las últimas noticias y actualizaciones directamente en tu bandeja de entrada
+  </h2>
+  <label
+    for="name"
+  >
+    Nombre:
+  </label>
+  <input
+    data-testid="name-input"
+    id="name"
+    name="name"
+    required=""
+    type="text"
+    value=""
+  />
+  <label
+    for="email"
+  >
+    Correo Electrónico:
+  </label>
+  <input
+    data-testid="email-input"
+    id="email"
+    name="email"
+    required=""
+    type="email"
+    value=""
+  />
+  <button
+    data-testid="submit-button"
+    type="submit"
+  >
+    Suscribirse
+  </button>
+</form>
+`;
+
+exports[`Snapshots de Componentes Testimonials debe coincidir con el snapshot 1`] = `
+<section
+  class="sc-jwTyAe fVMflF"
+>
+  <h2>
+    Testimonios de Suscriptores
+  </h2>
+  <div
+    class="testimonial-list"
+  >
+    <div
+      class="testimonial"
+    >
+      <img
+        alt="Avatar 1"
+        src="avatar1-mock.png"
+      />
+      <p>
+        "
+        Este newsletter es increíble. Siempre recibo las noticias más recientes y las ofertas más exclusivas.
+        "
+      </p>
+      <h3>
+        - Juan Pérez
+      </h3>
+    </div>
+    <div
+      class="testimonial"
+    >
+      <img
+        alt="Avatar 2"
+        src="avatar3-mock.png"
+      />
+      <p>
+        "
+        Me encanta recibir contenido premium y participar en los sorteos. ¡Muy recomendado!
+        "
+      </p>
+      <h3>
+        - María López
+      </h3>
+    </div>
+    <div
+      class="testimonial"
+    >
+      <img
+        alt="Avatar 3"
+        src="avatar2-mock.png"
+      />
+      <p>
+        "
+        Las actualizaciones son siempre puntuales y muy útiles. No puedo esperar a ver qué más ofrecen.
+        "
+      </p>
+      <h3>
+        - Carlos García
+      </h3>
+    </div>
+  </div>
+</section>
+`;

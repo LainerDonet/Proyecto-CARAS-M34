@@ -19,10 +19,17 @@
     "typescript": "^4.9.5",
     "web-vitals": "^2.1.4"
   },
+  "devDependencies": {
+    "jest-junit": "^16.0.0"
+  },
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
+    "test:coverage": "react-scripts test --coverage --ci --silent",
+    "test:watch": "react-scripts test --watch",
+    "test:ci": "react-scripts test --ci --coverage --silent --maxWorkers=2",
+    "test:debug": "react-scripts test --verbose",
     "eject": "react-scripts eject"
   },
   "eslintConfig": {

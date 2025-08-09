@@ -1,172 +1,171 @@
-# CARAS Landing Page – Refactorización con React y TypeScript
+# Documentación de Testing - Proyecto CARAS
 
-Este proyecto forma parte del **Módulo 30** del curso de Frontend de EBAC.  
-El objetivo es **refactorizar la landing page existente** (HTML, CSS y JavaScript) convirtiéndola en una **aplicación modular en React con TypeScript** para mejorar la escalabilidad, el mantenimiento y la reutilización de componentes.
+## Estructura de Pruebas
 
----
-
-## Objetivos
-
-- Migrar la landing page original a **React + TypeScript**.
-- Organizar el código en **componentes reutilizables y modulares**.
-- Tipar correctamente los datos y propiedades usando TypeScript.
-- Estilizar los componentes con **Styled Components**.
-
----
-
-## Tecnologías utilizadas
-
-- [React](https://reactjs.org/)
-- [TypeScript](https://www.typescriptlang.org/)
-- [Styled Components](https://styled-components.com/)
-
----
-
-## Estructura del Proyecto
-
-La estructura sugerida para el proyecto es la siguiente:
-
-```markdown
-caras-landing/
-├── src/
-|-- assets/
-|   |-- benefit1.png
-|   |-- benefit2.png
-|   |-- benefit3.png
-|   |-- avatar1.png
-|   |-- avatar2.png
-|   |-- avatar3.png
-|   |-- Logo 2.png
-|-- components/
-|   |-- Header/
-|   |   |-- index.tsx
-|   |   |-- styles.ts
-|   |-- SubscriptionForm/
-|   |   |-- index.tsx
-|   |   |-- styles.ts
-|   |-- FeaturedSection/
-|   |   |-- index.tsx
-|   |   |-- styles.ts
-|   |-- Testimonials/
-|   |   |-- index.tsx
-|   |   |-- styles.ts
-|   |-- Footer/
-|   |   |-- index.tsx
-|   |   |-- styles.ts
-|-- styles/
-|   |-- GlobalStyles.ts
-|-- App.tsx
-|-- index.tsx
-
-````
-
----
-
-## Pasos para crear el proyecto
-
-1. **Crear la aplicación con Create React App y TypeScript**
-
-   ```bash
-   npx create-react-app caras-landing --template typescript
-   cd caras-landing
-   ```
-
-2. **Instalar Styled Components y sus tipos**
-
-   ```bash
-   npm install styled-components
-   npm install --save-dev @types/styled-components
-   ```
-
-3. **Organizar el proyecto** siguiendo la estructura mostrada anteriormente.
-
----
-
-## Creación de Componentes
-
-Dentro de la carpeta `src/components` se crean los siguientes componentes:
-
-### 1. Header
-
-* Contiene el logotipo de CARAS, el título y el subtítulo.
-
-### 2. SubscriptionForm
-
-* Contiene los campos de **nombre** y **correo electrónico** y el botón de envío.
-
-### 3. FeaturedSection
-
-* Presenta los beneficios de suscribirse y muestra imágenes atractivas.
-
-### 4. Testimonials
-
-* Muestra testimonios de suscriptores anteriores.
-
-### 5. Footer
-
-* Incluye enlaces a redes sociales y la información de contacto.
-
----
-
-## Manejo de estado y tipado
-
-* **Interfaces y tipos** se definen para props y estado.
-
-* Ejemplo de definición de tipos:
-
-  ```typescript
-  interface Testimonial {
-    name: string;
-    comment: string;
-  }
-
-  interface SubscriptionFormProps {
-    onSubmit: (name: string, email: string) => void;
-  }
-  ```
-
-* Todos los componentes deben estar correctamente tipados.
-
----
-
-## Estilos con Styled Components
-
-Cada componente utilizará Styled Components para estilos:
-
-```typescript
-import styled from 'styled-components';
-
-export const Title = styled.h1`
-  font-size: 2rem;
-  color: #333;
-`;
+```
+src/
+├── tests/
+│   ├── utils/
+│   │   └── testUtils.tsx              # Utilidades compartidas para testing
+│   ├── integration/
+│   │   └── LandingPage.integration.test.tsx  # Pruebas de integración
+│   ├── performance/
+│   │   └── Performance.test.tsx       # Pruebas de rendimiento
+│   ├── snapshots/
+│   │   └── Components.snapshot.test.tsx      # Pruebas de snapshot
+│   ├── validation.test.ts             # Pruebas de utilidades de validación
+│   ├── Header.test.tsx               # Pruebas unitarias del Header
+│   ├── SubscriptionForm.test.tsx     # Pruebas unitarias del formulario
+│   ├── FeaturedSection.test.tsx      # Pruebas unitarias de beneficios
+│   ├── Testimonials.test.tsx         # Pruebas unitarias de testimonios
+│   └── Footer.test.tsx               # Pruebas unitarias del Footer
+├── utils/
+│   └── validation.ts                 # Utilidades de validación extraídas
+└── setupTests.ts                     # Configuración global de Jest
 ```
 
----
+## Tipos de Pruebas Implementadas
 
-## Ejecución del Proyecto
+### 1. Pruebas Unitarias
+- **Header**: Verificación de renderizado de logo, títulos y estructura HTML
+- **SubscriptionForm**: Validación de campos, manejo de errores, mensajes de éxito
+- **FeaturedSection**: Renderizado de beneficios, imágenes y contenido dinámico
+- **Testimonials**: Verificación de testimonios, avatares y estructura de datos
+- **Footer**: Enlaces de redes sociales, información de contacto y accesibilidad
 
-1. Instalar dependencias:
+### 2. Pruebas de Validación
+- Validación de email con diferentes formatos
+- Validación de nombre (campos vacíos y espacios)
+- Función de validación combinada con priorización de errores
 
-   ```bash
-   npm install
-   ```
+### 3. Pruebas de Integración
+- Flujo completo de suscripción
+- Interacción entre componentes
+- Manejo de estados globales
+- Navegación y estructura semántica
 
-2. Ejecutar en modo desarrollo:
+### 4. Pruebas de Rendimiento
+- Tiempo de renderizado inicial
+- Manejo de múltiples interacciones
+- Limpieza de memoria y timers
+- Escalabilidad con datos dinámicos
 
-   ```bash
-   npm start
-   ```
+### 5. Pruebas de Snapshot
+- Verificación de cambios inesperados en la UI
+- Snapshots de todos los componentes individuales
+- Snapshot de la aplicación completa
 
-3. Construir versión de producción:
+## Comandos de Testing
 
-   ```bash
-   npm run build
-   ```
+```bash
+# Ejecutar todas las pruebas
+npm test
 
----
-## Autor
+# Ejecutar pruebas con coverage
+npm run test:coverage
 
-**Nombre:** Lainer Felipe Donet Vasconcellos
+# Ejecutar pruebas en modo watch
+npm run test:watch
 
-Proyecto desarrollado como parte del **curso Frontend de EBAC – Módulo 30**.
+# Ejecutar pruebas para CI/CD
+npm run test:ci
+
+# Ejecutar pruebas específicas
+npm test -- Header.test.tsx
+
+# Ejecutar pruebas con patrón específico
+npm test -- --testNamePattern="debe renderizar"
+
+# Actualizar snapshots
+npm test -- --updateSnapshot
+```
+
+## Cobertura de Código
+
+### Objetivos de Cobertura
+- **Líneas**: 80% mínimo
+- **Funciones**: 80% mínimo
+- **Ramas**: 80% mínimo
+- **Declaraciones**: 80% mínimo
+
+### Archivos Excluidos de Cobertura
+- `src/index.tsx` - Punto de entrada de la aplicación
+- `src/reportWebVitals.ts` - Utilidad de métricas
+- `src/setupTests.ts` - Configuración de pruebas
+- `src/react-app-env.d.ts` - Tipos de React
+
+## Casos de Prueba Principales
+
+### SubscriptionForm
+- ✅ Renderizado de elementos del formulario
+- ✅ Validación de campos vacíos
+- ✅ Validación de formato de email
+- ✅ Manejo de mensajes de error y éxito
+- ✅ Limpieza de campos después de envío exitoso
+- ✅ Timeout de mensajes de éxito
+
+### Header
+- ✅ Renderizado de logo con alt text
+- ✅ Títulos y subtítulos
+- ✅ Estructura semántica correcta
+
+### FeaturedSection
+- ✅ Renderizado de todos los beneficios
+- ✅ Imágenes con alt text apropiado
+- ✅ Contenido dinámico basado en arrays
+
+### Testimonials
+- ✅ Renderizado de testimonios y autores
+- ✅ Avatares con texto alternativo
+- ✅ Correspondencia correcta entre datos
+
+### Footer
+- ✅ Enlaces de redes sociales con URLs correctas
+- ✅ Información de contacto
+- ✅ Atributos de seguridad (_blank, noopener noreferrer)
+
+## Mejores Prácticas Implementadas
+
+### 1. Mocking
+- Todas las imágenes están mockeadas para evitar errores de carga
+- Timers mockeados para control de timeouts
+- Console.error mockeado para capturar errores inesperados
+
+### 2. Data Test IDs
+- Uso consistente de `data-testid` para elementos interactivos
+- Evita dependencia de textos que pueden cambiar
+
+### 3. Accesibilidad
+- Verificación de roles semánticos
+- Comprobación de jerarquía de encabezados
+- Validación de texto alternativo en imágenes
+
+### 4. Estados y Efectos
+- Pruebas de manejo de timers con `jest.useFakeTimers()`
+- Verificación de limpieza de efectos
+- Manejo apropiado de estados asíncronos
+
+### 5. Validación de Datos
+- Funciones de validación extraídas para reutilización
+- Pruebas exhaustivas de casos edge
+- Manejo de espacios en blanco y caracteres especiales
+
+## Ejecución y Análisis
+
+Para ejecutar todas las pruebas y obtener un reporte de cobertura completo:
+
+```bash
+npm run test:coverage
+```
+
+Este comando generará:
+- Reporte de cobertura en la terminal
+- Archivo HTML detallado en `coverage/lcov-report/index.html`
+- Archivo LCOV para integración con herramientas de CI/CD
+
+## Integración Continua
+
+Las pruebas están configuradas para ejecutarse en entornos de CI/CD con:
+- Modo silencioso para logs limpios
+- Cobertura automática
+- Salida en formato estándar para herramientas de análisis
